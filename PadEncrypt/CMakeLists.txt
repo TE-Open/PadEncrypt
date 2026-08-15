@@ -12,13 +12,16 @@ target_sources(PadEncrypt
 	PUBLIC
 		FILE_SET HEADERS
 		FILES
-			src/main.h
+			src/padEncrypt.h
 )
 
 set_target_properties(PadEncrypt PROPERTIES PREFIX "")
 
-if(TARGET_WIN)
-	target_compile_definitions(PadEncrypt PRIVATE BUILD_DLL)
+if(WIN32)
+	target_sources(PadEncrypt PRIVATE src/padEncrypt.def)
+elseif(UNIX)
+	target_link_options(PadEncrypt PRIVATE "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/src/padEncrypt.map")
+	set_target_properties(PadEncrypt PROPERTIES LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/padEncrypt.map")
 endif()
 
 install(

@@ -1,4 +1,4 @@
-#include "main.h"
+#include "padEncrypt.h"
 #include <stdlib.h>
 //function prototypes
 static void Hash(char *sourceStr, char *resultStr, int len, char keyFlag, uint64_t baseHash, char *staticKey, int keyLen);
