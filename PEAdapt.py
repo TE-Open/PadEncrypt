@@ -1,7 +1,7 @@
 import os
 import pathlib
 import platform
-from ctypes import c_int, c_char, c_int64, POINTER, CDLL
+from ctypes import c_int, c_ubyte, c_int64, POINTER, CDLL
 
 class PadEncryptSL:
 	#this class is used to access the functions in the shared library
@@ -33,7 +33,7 @@ class PadEncryptSL:
 		if self.isValid:
 			#load the encrypt function
 			self.encrypt = self.SL.Encrypt
-			self.encrypt.argtypes = [POINTER(c_char), POINTER(c_char), c_int, c_int64, c_char, POINTER(c_char), c_int]
+			self.encrypt.argtypes = [POINTER(c_ubyte), POINTER(c_ubyte), c_int, c_int64, c_ubyte, POINTER(c_ubyte), c_int]
 			#load the decrypt function
 			self.decrypt = self.SL.Decrypt
-			self.decrypt.argtypes = [POINTER(c_char), POINTER(c_char), c_int, c_int64, c_int64, c_char, POINTER(c_char), c_int]
+			self.decrypt.argtypes = [POINTER(c_ubyte), POINTER(c_ubyte), c_int, c_int64, c_int64, c_ubyte, POINTER(c_ubyte), c_int]
