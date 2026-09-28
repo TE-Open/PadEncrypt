@@ -13,27 +13,19 @@ class PadEncryptSL:
 		elif system == "Linux":
 			slext = "so"
 		else:
-			print("Must run on windows or Linux system\n")
-			self.isValid = False
-			return
+			raise Exception("Must run on windows or Linux system")
 		libname = "PadEncrypt." + slext
 		baseDir = pathlib.Path(__file__).parent.absolute()
 		if path is None: path = os.path.join(os.path.join(os.path.join(baseDir, "SL"), "PadEncrypt"), libname)
-		path2 = os.path.join(baseDir, libname)
 		#try to load the shared library from the either path
-		self.isValid = False
 		try:
 			self.SL = CDLL(path)
-			self.isValid = True
-		except Exception as e:
-			print("Library not found at " + path + "\nLooking in " + path2)
-			self.SL = CDLL(path2)
-			self.isValid = True
+		except FileNotFoundError:
+			self.SL = CDLL(os.path.join(baseDir, libname))
 		#if the shared library was successfully loaded, we specify the return types and arguments for the various functions
-		if self.isValid:
-			#load the encrypt function
-			self.encrypt = self.SL.Encrypt
-			self.encrypt.argtypes = [POINTER(c_ubyte), POINTER(c_ubyte), c_int, c_int64, c_ubyte, POINTER(c_ubyte), c_int]
-			#load the decrypt function
-			self.decrypt = self.SL.Decrypt
-			self.decrypt.argtypes = [POINTER(c_ubyte), POINTER(c_ubyte), c_int, c_int64, c_int64, c_ubyte, POINTER(c_ubyte), c_int]
+		#load the encrypt function
+		self.encrypt = self.SL.Encrypt
+		self.encrypt.argtypes = [POINTER(c_ubyte), POINTER(c_ubyte), c_int, c_int64, c_ubyte, POINTER(c_ubyte), c_int]
+		#load the decrypt function
+		self.decrypt = self.SL.Decrypt
+		self.decrypt.argtypes = [POINTER(c_ubyte), POINTER(c_ubyte), c_int, c_int64, c_int64, c_ubyte, POINTER(c_ubyte), c_int]
