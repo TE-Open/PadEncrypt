@@ -20,7 +20,7 @@ class PadEncryptSL:
 		#try to load the shared library from the either path
 		try:
 			self.SL = CDLL(path)
-		except FileNotFoundError:
+		except FileNotFoundError, OSError:
 			self.SL = CDLL(os.path.join(baseDir, libname))
 		#if the shared library was successfully loaded, we specify the return types and arguments for the various functions
 		#load the encrypt function
