@@ -24,6 +24,8 @@ elseif(UNIX)
 	set_target_properties(PadEncrypt PROPERTIES LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/padEncrypt.map")
 endif()
 
+target_link_options(PadEncrypt PRIVATE $<$<CONFIG:Release>:-s>)
+
 install(
 	TARGETS PadEncrypt
 	FILE_SET HEADERS
