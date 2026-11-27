@@ -1,6 +1,7 @@
 import os
 import pathlib
 import platform
+import typing
 from collections.abc import Callable
 from ctypes import CDLL, POINTER, Array, _Pointer, c_int, c_int64, c_ubyte
 
@@ -25,10 +26,11 @@ class PadEncryptSL:
 		except FileNotFoundError, OSError:
 			self.SL = CDLL(os.path.join(baseDir, libname))
 		#if the shared library was successfully loaded, we specify the return types and arguments for the various functions
-		u_ubyte = c_ubyte | int
-		u_int = c_int | int
-		u_int64 = c_int64 | int
-		pointUB = _Pointer[c_ubyte] | Array[c_ubyte]
+		if typing.TYPE_CHECKING:
+			u_ubyte = c_ubyte | int
+			u_int = c_int | int
+			u_int64 = c_int64 | int
+			pointUB = _Pointer[c_ubyte] | Array[c_ubyte]
 		#load the encrypt function
 		self.encrypt: Callable[[pointUB, pointUB, u_int, u_int64, u_ubyte, pointUB, u_int], None] = self.SL.Encrypt
 		self.encrypt.argtypes = [POINTER(c_ubyte), POINTER(c_ubyte), c_int, c_int64, c_ubyte, POINTER(c_ubyte), c_int]
