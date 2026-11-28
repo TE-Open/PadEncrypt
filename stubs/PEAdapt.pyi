@@ -3,6 +3,6 @@ from ctypes import CDLL
 
 class PadEncryptSL:
     SL: CDLL
-    encrypt: Callable[[pointUB, pointUB, u_int, u_int64, u_ubyte, pointUB, u_int], None]
-    decrypt: Callable[[pointUB, pointUB, u_int, u_int64, u_int64, u_ubyte, pointUB, u_int], None]
+    encrypt: Callable[[pointUB, pointUB, int, int, int, pointUB, int], None]
+    decrypt: Callable[[pointUB, pointUB, int, int, int, int, pointUB, int], None]
     def __init__(self, path: str = '') -> None: ...
